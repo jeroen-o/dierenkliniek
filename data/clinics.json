@@ -8005,10 +8005,10 @@
   },
   {
     "id": 385,
-    "name": "PETcomfort",
+    "name": "Dierenkliniek PETcomfort",
     "city": "Utrecht",
-    "address": "Zwarte Woud 230",
-    "postcode": "3524 SL",
+    "address": "Constant Erzeijstraat 2",
+    "postcode": "3523 VV",
     "phone": "0302885444",
     "email": "info@petcomfort.nl",
     "website": "http://www.dierenkliniekpetcomfort.nl/",
@@ -8016,16 +8016,17 @@
     "reviews": 258,
     "specs": [
       "Honden",
+      "Katten",
       "Konijnen",
-      "Tandheelkunde",
-      "Cardiologie"
+      "Knaagdieren",
+      "Tandheelkunde"
     ],
     "tags": [
       "verified"
     ],
-    "lat": 52.0907,
-    "lng": 5.1214,
-    "desc": "Veterinaire kliniek in Utrecht. Volledige zorg voor gezelschapsdieren.",
+    "lat": 52.0665797,
+    "lng": 5.120248,
+    "desc": "Zelfstandige dierenkliniek in Hoograven, Utrecht, voor honden, katten en kleine huisdieren. Gebitsbehandelingen, blaasoperaties, sterilisatie en castratie, vaccinaties, chippen, bloed- en urineonderzoek.",
     "tier": "basic"
   },
   {
