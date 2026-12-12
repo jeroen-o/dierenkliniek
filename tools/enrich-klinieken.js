@@ -219,6 +219,13 @@ for (const c of CLINICS) {
           addressCountry: 'NL'
         },
         geo: (c.lat && c.lng) ? { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lng } : undefined,
+        ...((c.rating && c.reviews) ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: c.rating,
+            reviewCount: c.reviews
+          }
+        } : {}),
         ...(specs.length ? { knowsAbout: specs } : {}),
         // Een 24-uurs spoeddienst overschrijft de gewone openingstijden; anders
         // gelden de bevestigde tijden, als die er zijn.
