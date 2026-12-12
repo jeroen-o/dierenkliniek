@@ -6546,32 +6546,6 @@
     "tier": "top"
   },
   {
-    "id": 316,
-    "name": "Dierenkliniek Wateringen",
-    "city": "Wateringen",
-    "address": "Gantelplein 15",
-    "postcode": "2291 CW",
-    "phone": "0174-290336",
-    "email": "wateringen@vc-h.nl",
-    "website": "http://www.huisdierenziekenhuis.nl/contact/",
-    "rating": 4.5,
-    "reviews": 122,
-    "specs": [
-      "Dermatologie",
-      "Cardiologie",
-      "Echografie",
-      "Spoed 24/7"
-    ],
-    "tags": [
-      "verified",
-      "spoed"
-    ],
-    "lat": 52.022,
-    "lng": 4.2828,
-    "desc": "Veterinaire kliniek in Wateringen. Volledige zorg voor gezelschapsdieren.",
-    "tier": "basic"
-  },
-  {
     "id": 317,
     "name": "Dierenkliniek Wateringse Veld",
     "city": "Den Haag",
