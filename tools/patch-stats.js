@@ -20,6 +20,7 @@ const DATA = require('./extract-data');
 
 const ROOT = L.ROOT;
 const INDEX_PAD = path.join(ROOT, 'index.html');
+const VERMELDINGSBELEID_PAD = path.join(ROOT, 'vermeldingsbeleid.html');
 
 const { CLINICS, KB_ARTICLES } = DATA;
 const aantalKlinieken = CLINICS.length;
@@ -66,5 +67,19 @@ vervang(/\d[\d,]*(?= Dutch veterinary clinics)/, () => KLINIEKEN_EN, 1);
 vervang(/\d+\+?(?=<\/span>\s*\n\s*<span class="lbl">Kennisbank-artikelen<\/span>)/, () => `${ARTIKELEN_NL}+`, 1);
 
 fs.writeFileSync(INDEX_PAD, html);
+
+// vermeldingsbeleid.html: zelfde drift-probleem, apart bestand dus apart
+// vervangen met een eigen buffer en eigen verwachte aantal.
+let vb = fs.readFileSync(VERMELDINGSBELEID_PAD, 'utf8');
+function vervangVb(zoek, vervanger, verwacht) {
+  let n = 0;
+  vb = vb.replace(zoek, (...args) => { n++; return vervanger(...args); });
+  if (n !== verwacht) {
+    console.warn(`  let op: patch-stats.js verwachtte ${verwacht}x "${zoek}" in vermeldingsbeleid.html, vond ${n}x`);
+    gewaarschuwd++;
+  }
+}
+vervangVb(/\d[\d.]*(?= klinieken is dit soms achterhaald)/, () => KLINIEKEN_NL, 1);
+fs.writeFileSync(VERMELDINGSBELEID_PAD, vb);
 
 console.log(`patch-stats.js: ${aantalKlinieken} klinieken, ${aantalPlaatsen} plaatsen, ${aantalArtikelen} kennisbank-artikelen${gewaarschuwd ? ` (${gewaarschuwd} waarschuwing(en), zie hierboven)` : ''}`);
